@@ -411,13 +411,13 @@
         'operator-custom': /==|!=|<=|>=|<|>|&|\||\+|\-|\*|\/|\bIN\b/i
     };
 
-    const unformattedSample = `// Exemplu cu toate categoriile ultra-diferentiate vizual
+    const unformattedSample = `// Exemplu comentariu
 EITHER(
     IF(PRESENT(Elements.Date) & CURRENTDATE() > "2026-01-01",
         LOOKUP(Elements.Series, 1),
         NONE
     ),
-    IF(Elements.Amount != NONE & FIND("ATU", UPPERCASE(Elements.Amount)) > 0,
+    IF(Elements.Amount != NONE & FIND("ATU", UCASE(Elements.Amount)) > 0,
         LOWERAPLHANUM(MID(Elements.Amount, 1, 12)),
         "#{receiver.vatid}"
     )
