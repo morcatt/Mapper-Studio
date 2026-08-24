@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Mapper Studio - High Contrast Syntax Themes</title>
+    <!-- Prism.js CSS Base Theme -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" id="prism-theme" />
+    <style>
+        /* Dark Mode (Culori ultra-diferențiate) */
+        :root {
+            --bg-color: #181818;
+            --panel-bg: #252526;
+            --text-color: #cccccc;
+            --border-color: #3c3c3c;
+            --input-bg: #1e1e1e;
+            --accent-color: #0e639c;
+            --editor-bg: #1e1e1e;
+            
+            --col-control-flow: #c586c0;      /* Magenta / Roz */
+            --col-string-func: #4ec9b0;        /* Turcoaz / Mint */
+            --col-datetime-func: #00bfff;      /* Albastru Cyan Vibrant */
+            --col-math-func: #b5cea8;          /* Verde Fistic */
+            --col-validation-func: #ffd700;    /* Galben Auriu Bright */
+            --col-series-func: #b48ead;        /* Violet / Purpuriu */
+            --col-operator: #ff8c00;           /* Portocaliu Intens */
+            --col-string-literal: #ce9178;     /* Cărămiziu Soft */
+            --col-number: #b5cea8;             /* Verde Fistic */
+            --col-comment: #6a9955;            /* Verde Măsliniu */
+            
+            --col-unknown-func: #ffffff;
+            --bg-unknown-func: #b71c1c;        /* Roșu de eroare */
+        }
+
+        /* Light Mode (Culori ultra-diferențiate) */
+        [data-theme="light"] {
+            --bg-color: #f3f3f3;
+            --panel-bg: #ffffff;
+            --text-color: #24292e;
+            --border-color: #e1e1e1;
+            --input-bg: #ffffff;
+            --accent-color: #005fb8;
+            --editor-bg: #ffffff;
+
+            --col-control-flow: #af00db;      /* Violet / Roz */
+            --col-string-func: #008080;        /* Teal / Turcoaz închis */
+            --col-datetime-func: #0055ff;      /* Albastru Royal */
+            --col-math-func: #098658;          /* Verde Smarald */
+            --col-validation-func: #b8860b;    /* Auriu / Chihlimbar */
+            --col-series-func: #6b21a8;        /* Purpuriu Închis */
+            --col-operator: #d97706;           /* Amber / Chihlimbar Proeminent */
+            --col-string-literal: #a31515;     /* Roșu Cărămiziu */
+            --col-number: #098658;             /* Verde Numeric */
+            --col-comment: #008000;            /* Verde Comentarii */
+
+            --col-unknown-func: #000000;       /* NEGRU exclusiv pentru erori */
+            --bg-unknown-func: #ffebe9;        /* Fundal roșu deschis avertisment */
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 15px 0;
+            transition: background-color 0.2s, color 0.2s;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            width: 98%;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 300px minmax(0, 1fr);
+            gap: 15px;
+            width: 100%;
+        }
+
+        @media (max-width: 900px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .sidebar {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px;
+            height: fit-content;
+        }
+
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            min-width: 0;
+        }
+
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            padding: 10px 15px;
+            border-radius: 8px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background-color: var(--accent-color);
+            color: #ffffff;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: opacity 0.2s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+        }
+
+        .btn-success {
+            background-color: #28a745;
+        }
+
+        .color-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .color-picker-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 13px;
+        }
+
+        .color-picker-item input[type="color"] {
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 4px;
+            cursor: pointer;
+            background: none;
+        }
+
+        .editor-container {
+            position: relative;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: auto;
+            background-color: var(--editor-bg);
+            max-height: 500px;
+            width: 100%;
+        }
+
+        /* Token colors dinamice */
+        .token.control-flow { color: var(--col-control-flow) !important; font-weight: bold; }
+        .token.string-func { color: var(--col-string-func) !important; font-weight: 600; }
+        .token.datetime-func { color: var(--col-datetime-func) !important; font-weight: 600; }
+        .token.math-func { color: var(--col-math-func) !important; }
+        .token.validation-func { color: var(--col-validation-func) !important; font-weight: 600; }
+        .token.series-func { color: var(--col-series-func) !important; font-weight: 600; }
+        .token.operator-custom { color: var(--col-operator) !important; font-weight: bold; }
+        .token.string-literal { color: var(--col-string-literal) !important; }
+        .token.number { color: var(--col-number) !important; }
+        .token.comment { color: var(--col-comment) !important; font-style: italic; }
+
+        /* Stil special pentru funcții inexistente / greșite */
+        .token.unknown-func { 
+            color: var(--col-unknown-func) !important; 
+            background-color: var(--bg-unknown-func) !important;
+            font-weight: bold;
+            border-bottom: 2px dashed #ff0000;
+            padding: 1px 3px;
+            border-radius: 3px;
+        }
+
+        pre[class*="language-"] {
+            margin: 0;
+            border-radius: 0;
+            font-family: 'SF Mono', Monaco, Consolas, 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.5;
+            background: transparent !important;
+            width: 100%;
+        }
+
+        textarea.raw-editor {
+            width: 100%;
+            height: 200px;
+            background-color: var(--input-bg);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px;
+            font-family: 'SF Mono', Monaco, Consolas, 'Courier New', monospace;
+            font-size: 13px;
+            box-sizing: border-box;
+            resize: vertical;
+        }
+
+        /* Styling Legenda */
+        .legend-container {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 10px;
+        }
+
+        .legend-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+            padding: 6px 10px;
+            background-color: var(--editor-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+        }
+
+        .legend-sample {
+            font-family: 'SF Mono', Monaco, Consolas, 'Courier New', monospace;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+
+        h2 {
+            font-size: 0.95rem;
+            margin-top: 0;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <div class="layout">
+        <!-- Sidebar Control Culori -->
+        <div class="sidebar">
+            <h2>Setări Culori Categorii</h2>
+            <div class="color-group">
+                <div class="color-picker-item">
+                    <label for="cp-control">Control de Flux</label>
+                    <input type="color" id="cp-control" data-var="--col-control-flow">
+                </div>
+                <div class="color-picker-item">
+                    <label for="cp-string">Funcții String / Text</label>
+                    <input type="color" id="cp-string" data-var="--col-string-func">
+                </div>
+                <div class="color-picker-item">
+                    <label for="cp-datetime">Dată & Timp</label>
+                    <input type="color" id="cp-datetime" data-var="--col-datetime-func">
+                </div>
+                <div class="color-picker-item">
+                    <label for="cp-math">Matematică & Numere</label>
+                    <input type="color" id="cp-math" data-var="--col-math-func">
+                </div>
+                <div class="color-picker-item">
+                    <label for="cp-validation">Validare / Inspecție</label>
+                    <input type="color" id="cp-validation" data-var="--col-validation-func">
+                </div>
+                <div class="color-picker-item">
+                    <label for="cp-series">Serii & Execuție Hărți</label>
+                    <input type="color" id="cp-series" data-var="--col-series-func">
+                </div>
+                <div class="color-picker-item">
+                    <label for="cp-operator">Operatori</label>
+                    <input type="color" id="cp-operator" data-var="--col-operator">
+                </div>
+                <div class="color-picker-item">
+                    <label for="cp-literal">Text Literal ("...")</label>
+                    <input type="color" id="cp-literal" data-var="--col-string-literal">
+                </div>
+                <div class="color-picker-item">
+                    <label for="cp-comment">Comentarii (//)</label>
+                    <input type="color" id="cp-comment" data-var="--col-comment">
+                </div>
+            </div>
+
+            <button class="btn btn-secondary" id="btn-reset-colors" style="width: 100%; margin-top: 15px;">
+                Resetare Culori Implicite
+            </button>
+        </div>
+
+        <!-- Zona Principală -->
+        <div class="main-content">
+            <div class="toolbar">
+                <span style="font-weight: bold; font-size: 14px;">PDF Mapper Studio</span>
+                <div class="btn-group">
+                    <button class="btn btn-success" id="btn-format-code">✨ Formatare Cod (Tabbed IF)</button>
+                    <button class="btn btn-secondary" id="btn-theme-toggle">🌙 / ☀️ Mode</button>
+                    <button class="btn btn-secondary" id="btn-clear-code">Șterge Text</button>
+                    <button class="btn" id="btn-insert-sample">Inserează Exemplu</button>
+                </div>
+            </div>
+
+            <!-- Vizualizare cu Highlighting -->
+            <div class="editor-container">
+                <pre><code class="language-pdfmapper" id="code-preview"></code></pre>
+            </div>
+
+            <!-- Editor brut de text -->
+            <textarea class="raw-editor" id="code-input" placeholder="Scrie sau lipește regulile PDF Mapper aici..."></textarea>
+
+            <!-- Legendă Culori Distincte -->
+            <div class="legend-container">
+                <h2>Legendă Culori Sintaxă (Contrast Ridicat)</h2>
+                <div class="legend-grid">
+                    <div class="legend-item">
+                        <span>Control de Flux</span>
+                        <span class="legend-sample" style="color: var(--col-control-flow);">IF, EITHER, CASE</span>
+                    </div>
+                    <div class="legend-item">
+                        <span>Funcții Text / String</span>
+                        <span class="legend-sample" style="color: var(--col-string-func);">MID(), FIND(), TRIM()</span>
+                    </div>
+                    <div class="legend-item">
+                        <span>Dată & Timp</span>
+                        <span class="legend-sample" style="color: var(--col-datetime-func);">CURRENTDATE()</span>
+                    </div>
+                    <div class="legend-item">
+                        <span>Matematică / Numere</span>
+                        <span class="legend-sample" style="color: var(--col-math-func);">SUM(), ROUND(), 123</span>
+                    </div>
+                    <div class="legend-item">
+                        <span>Validare / Inspecție</span>
+                        <span class="legend-sample" style="color: var(--col-validation-func);">PRESENT(), ISNUMBER()</span>
+                    </div>
+                    <div class="legend-item">
+                        <span>Serii & Execuție</span>
+                        <span class="legend-sample" style="color: var(--col-series-func);">LOOKUP(), CHOOSE()</span>
+                    </div>
+                    <div class="legend-item">
+                        <span>Operatori Logici / Math</span>
+                        <span class="legend-sample" style="color: var(--col-operator);">!= , &amp; , == , &gt;</span>
+                    </div>
+                    <div class="legend-item">
+                        <span>Text Literal</span>
+                        <span class="legend-sample" style="color: var(--col-string-literal);">"text"</span>
+                    </div>
+                    <div class="legend-item">
+                        <span>Comentarii</span>
+                        <span class="legend-sample" style="color: var(--col-comment); font-style: italic;">// comentariu</span>
+                    </div>
+                    <div class="legend-item">
+                        <span><strong>Inexistente / Greșite</strong></span>
+                        <span class="legend-sample" style="color: var(--col-unknown-func); background-color: var(--bg-unknown-func); border-bottom: 2px dashed #ff0000;">LOWERAPLHANUM()</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Prism.js Core Library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+
+<script>
+    // Sintaxa PDF Mapper
+    Prism.languages.pdfmapper = {
+        'comment': /\/\/.*/,
+        'string-literal': /"(?:\\.|[^"\\\r\n])*"/,
+        'control-flow': /\b(?:IF|CASE|ELSE|EITHER|ALL|WHEN|VALID|NOT)\b/i,
+        'string-func': /\b(?:LEFT|LLEFT|MID|LMID|RIGHT|LRIGHT|LENGTH|SIZE|WORD|TRIM|TRIMLEFT|TRIMRIGHT|FILLLEFT|FILLRIGHT|SQUEEZE|FIND|COUNTSTRING|SUBSTITUTE|REPLACE|UPPERCASE|UCASE|LOWERCASE|LCASE|LEAVEALPHA|LEAVEALPHANUM|LeaveAlfaNum|LEAVENUM|LEAVEPRINT|BASE64TOTEXT|TEXTTOBASE64|CTEXT|SYMBOL|SYMBOLX|TEXT|SERIESTOTEXT)\b/i,
+        'datetime-func': /\b(?:CURRENTDATE|CURRENTDATETIME|CURRENTTIME|DATETONUMBER|NUMBERTODATE|DATETOTEXT|TEXTTODATE|TEXTTOTIME|TIMETOTEXT|TODATETIME|FROMDATETIME|CONCATDATETIME|ADDDAYS|FINDDATE)\b/i,
+        'math-func': /\b(?:ABS|INT|MAX|MIN|MOD|ROUND|SQRT|SUM|TRUNCATE|FROMNUMBER|NUMBERTOTEXT|TEXTTONUMBER|TONUMBER)\b/i,
+        'validation-func': /\b(?:PRESENT|ABSENT|ISALPHA|ISLOWER|ISNUMBER|ISUPPER)\b/i,
+        'series-func': /\b(?:CHOOSE|CLONE|COUNT|EXTRACT|INDEX|LOOKUP|MEMBER|SORTDOWN|SORTUP|UNIQUE|PACKAGE|CPACKAGE|RUN|NONE|FAIL|REVERSEBYTE)\b|<Freename>\(/i,
+        'unknown-func': /\b[A-Za-z_][A-Za-z0-9_]*(?=\()/i,
+        'number': /\b\d+(\.\d+)?\b/,
+        'operator-custom': /==|!=|<=|>=|<|>|&|\||\+|\-|\*|\/|\bIN\b/i
+    };
+
+    const unformattedSample = `// Exemplu cu toate categoriile ultra-diferentiate vizual
+EITHER(
+    IF(PRESENT(Elements.Date) & CURRENTDATE() > "2026-01-01",
+        LOOKUP(Elements.Series, 1),
+        NONE
+    ),
+    IF(Elements.Amount != NONE & FIND("ATU", UPPERCASE(Elements.Amount)) > 0,
+        LOWERAPLHANUM(MID(Elements.Amount, 1, 12)),
+        "#{receiver.vatid}"
+    )
+)`;
+
+    const codeInput = document.getElementById('code-input');
+    const codePreview = document.getElementById('code-preview');
+
+    function syncPickersFromCSS() {
+        const style = getComputedStyle(document.documentElement);
+        document.querySelectorAll('.color-picker-item input').forEach(picker => {
+            const varName = picker.dataset.var;
+            const currentHex = style.getPropertyValue(varName).trim();
+            if (currentHex) {
+                picker.value = currentHex;
+            }
+        });
+    }
+
+    function updatePreview() {
+        codePreview.textContent = codeInput.value;
+        Prism.highlightElement(codePreview);
+    }
+
+    function formatPDFMapperCode(code) {
+        let clean = code
+            .replace(/\r\n/g, '\n')
+            .replace(/\t/g, ' ')
+            .replace(/ +/g, ' ')
+            .replace(/,\s*/g, ', ')
+            .replace(/\s*(!=|==|<=|>=|&&|\|\||[&|><])\s*/g, ' $1 ');
+
+        let result = '';
+        let indent = 0;
+        let inString = false;
+        const indentStep = 4;
+        let stack = [];
+
+        for (let i = 0; i < clean.length; i++) {
+            let char = clean[i];
+
+            if (char === '"' && clean[i - 1] !== '\\') {
+                inString = !inString;
+            }
+
+            if (!inString) {
+                if (char === '(') {
+                    let sub = clean.substring(Math.max(0, i - 15), i).trim();
+                    let match = sub.match(/([A-Z_]+)$/i);
+                    let funcName = match ? match[1].toUpperCase() : '';
+
+                    stack.push(funcName);
+
+                    if (['IF', 'EITHER', 'CASE'].includes(funcName)) {
+                        indent += indentStep;
+                    }
+                    result += '(';
+                    continue;
+                }
+
+                if (char === ')') {
+                    let lastFunc = stack.pop();
+                    if (['IF', 'EITHER', 'CASE'].includes(lastFunc)) {
+                        indent = Math.max(0, indent - indentStep);
+                        result += '\n' + ' '.repeat(indent);
+                    }
+                    result += ')';
+                    continue;
+                }
+
+                if (char === ',') {
+                    let currentBlock = stack[stack.length - 1];
+                    if (['IF', 'EITHER', 'CASE'].includes(currentBlock)) {
+                        result += ',\n' + ' '.repeat(indent);
+                        if (clean[i + 1] === ' ') i++;
+                        continue;
+                    }
+                }
+            }
+
+            result += char;
+        }
+
+        return result.replace(/\n\s*\n/g, '\n');
+    }
+
+    // Event Listeners
+    codeInput.addEventListener('input', updatePreview);
+
+    document.getElementById('btn-format-code').addEventListener('click', () => {
+        codeInput.value = formatPDFMapperCode(codeInput.value);
+        updatePreview();
+    });
+
+    document.querySelectorAll('.color-picker-item input').forEach(picker => {
+        picker.addEventListener('input', (e) => {
+            document.documentElement.style.setProperty(e.target.dataset.var, e.target.value);
+        });
+    });
+
+    document.getElementById('btn-reset-colors').addEventListener('click', () => {
+        document.documentElement.removeAttribute('style');
+        syncPickersFromCSS();
+    });
+
+    const themeBtn = document.getElementById('btn-theme-toggle');
+    let currentTheme = 'dark';
+    themeBtn.addEventListener('click', () => {
+        currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        
+        const prismTheme = document.getElementById('prism-theme');
+        prismTheme.href = currentTheme === 'light' 
+            ? "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css"
+            : "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css";
+
+        setTimeout(syncPickersFromCSS, 50);
+    });
+
+    document.getElementById('btn-clear-code').addEventListener('click', () => {
+        codeInput.value = '';
+        updatePreview();
+    });
+
+    document.getElementById('btn-insert-sample').addEventListener('click', () => {
+        codeInput.value = unformattedSample;
+        updatePreview();
+    });
+
+    // Init
+    codeInput.value = unformattedSample;
+    syncPickersFromCSS();
+    updatePreview();
+</script>
+
+</body>
+</html>
