@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PDF Mapper Studio - High Contrast Syntax Themes</title>
+    <title>PDF Mapper Studio - Live Editable Editor</title>
     <!-- Prism.js CSS Base Theme -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" id="prism-theme" />
     <style>
-        /* Dark Mode (Culori ultra-diferențiate) */
+        /* Dark Mode (Conform VS Code Dark+) */
         :root {
             --bg-color: #181818;
             --panel-bg: #252526;
@@ -17,22 +17,23 @@
             --accent-color: #0e639c;
             --editor-bg: #1e1e1e;
             
-            --col-control-flow: #c586c0;      /* Magenta / Roz */
-            --col-string-func: #4ec9b0;        /* Turcoaz / Mint */
-            --col-datetime-func: #00bfff;      /* Albastru Cyan Vibrant */
-            --col-math-func: #b5cea8;          /* Verde Fistic */
-            --col-validation-func: #ffd700;    /* Galben Auriu Bright */
-            --col-series-func: #b48ead;        /* Violet / Purpuriu */
-            --col-operator: #ff8c00;           /* Portocaliu Intens */
-            --col-string-literal: #ce9178;     /* Cărămiziu Soft */
-            --col-number: #b5cea8;             /* Verde Fistic */
-            --col-comment: #6a9955;            /* Verde Măsliniu */
+            --col-control-flow: #c586c0;      
+            --col-string-func: #4ec9b0;        
+            --col-datetime-func: #4fc1ff;      
+            --col-math-func: #b5cea8;          
+            --col-validation-func: #ffd700;    
+            --col-series-func: #b48ead;        
+            --col-operator: #ff0000;           
+            --col-string-literal: #ce9178;     
+            --col-number: #b5cea8;             
+            --col-comment: #6a9955;            
+            --col-pdf-path: #9cdcfe;           
             
             --col-unknown-func: #ffffff;
-            --bg-unknown-func: #b71c1c;        /* Roșu de eroare */
+            --bg-unknown-func: #b71c1c;        
         }
 
-        /* Light Mode (Culori ultra-diferențiate) */
+        /* Light Mode (Conform VS Code Light+) */
         [data-theme="light"] {
             --bg-color: #f3f3f3;
             --panel-bg: #ffffff;
@@ -42,24 +43,23 @@
             --accent-color: #005fb8;
             --editor-bg: #ffffff;
 
-            --col-control-flow: #af00db;      /* Violet / Roz */
-            --col-string-func: #008080;        /* Teal / Turcoaz închis */
-            --col-datetime-func: #0055ff;      /* Albastru Royal */
-            --col-math-func: #098658;          /* Verde Smarald */
-            --col-validation-func: #b8860b;    /* Auriu / Chihlimbar */
-            --col-series-func: #6b21a8;        /* Purpuriu Închis */
-            --col-operator: #d97706;           /* Amber / Chihlimbar Proeminent */
-            --col-string-literal: #a31515;     /* Roșu Cărămiziu */
-            --col-number: #098658;             /* Verde Numeric */
-            --col-comment: #008000;            /* Verde Comentarii */
+            --col-control-flow: #af00db;
+            --col-string-func: #008080;
+            --col-datetime-func: #0055ff;
+            --col-math-func: #098658;
+            --col-validation-func: #b8860b;
+            --col-series-func: #6b21a8;
+            --col-operator: #d97706;
+            --col-string-literal: #a31515;
+            --col-number: #098658;
+            --col-comment: #008000;
+            --col-pdf-path: #001080;
 
-            --col-unknown-func: #000000;       /* NEGRU exclusiv pentru erori */
-            --bg-unknown-func: #ffebe9;        /* Fundal roșu deschis avertisment */
+            --col-unknown-func: #000000;
+            --bg-unknown-func: #ffebe9;
         }
 
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -69,6 +69,8 @@
             padding: 15px 0;
             transition: background-color 0.2s, color 0.2s;
             overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
         }
 
         .app-container {
@@ -85,9 +87,7 @@
         }
 
         @media (max-width: 900px) {
-            .layout {
-                grid-template-columns: 1fr;
-            }
+            .layout { grid-template-columns: 1fr; }
         }
 
         .sidebar {
@@ -135,18 +135,21 @@
             transition: opacity 0.2s;
         }
 
-        .btn:hover {
-            opacity: 0.9;
-        }
+        .btn:hover { opacity: 0.9; }
+        .btn-secondary { background-color: transparent; border: 1px solid var(--border-color); color: var(--text-color); }
+        .btn-success { background-color: #28a745; }
 
-        .btn-secondary {
-            background-color: transparent;
+        .fun-banner {
+            background: linear-gradient(135deg, rgba(14, 99, 156, 0.15), rgba(168, 85, 247, 0.15));
+            border-left: 4px solid #a855f7;
+            padding: 12px 15px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-style: italic;
+            display: flex;
+            align-items: center;
+            gap: 10px;
             border: 1px solid var(--border-color);
-            color: var(--text-color);
-        }
-
-        .btn-success {
-            background-color: #28a745;
         }
 
         .color-group {
@@ -172,14 +175,50 @@
             background: none;
         }
 
-        .editor-container {
+        /* --- Live Overlay Editor Container Core Fix --- */
+        .editor-wrapper {
             position: relative;
             border: 1px solid var(--border-color);
             border-radius: 8px;
-            overflow: auto;
             background-color: var(--editor-bg);
-            max-height: 500px;
+            height: 500px; /* Înălțime fixă a containerului cu scroll propriu */
+            overflow: auto;  /* Permite scroll corect în interior */
+        }
+
+        .editor-wrapper textarea,
+        .editor-wrapper pre {
+            margin: 0;
+            padding: 16px 16px 80px 16px; /* Padding bottom generos pentru a nu tăia ultimul rând */
+            font-family: 'SF Mono', Monaco, Consolas, 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.5;
+            tab-size: 4;
+            white-space: pre-wrap;
+            word-break: break-word;
+            border: none;
+            position: absolute;
+            top: 0;
+            left: 0;
             width: 100%;
+            min-height: 100%;
+            box-sizing: border-box;
+        }
+
+        .editor-wrapper textarea {
+            z-index: 2;
+            color: transparent;
+            background: transparent;
+            caret-color: var(--text-color);
+            resize: none;
+            outline: none;
+            overflow: visible; /* Lăsăm containerul principal să facă scroll-ul */
+        }
+
+        .editor-wrapper pre {
+            z-index: 1;
+            pointer-events: none;
+            background: transparent !important;
+            overflow: visible;
         }
 
         /* Token colors dinamice */
@@ -193,8 +232,8 @@
         .token.string-literal { color: var(--col-string-literal) !important; }
         .token.number { color: var(--col-number) !important; }
         .token.comment { color: var(--col-comment) !important; font-style: italic; }
+        .token.pdf-path { color: var(--col-pdf-path) !important; font-weight: 500; }
 
-        /* Stil special pentru funcții inexistente / greșite */
         .token.unknown-func { 
             color: var(--col-unknown-func) !important; 
             background-color: var(--bg-unknown-func) !important;
@@ -204,31 +243,135 @@
             border-radius: 3px;
         }
 
-        pre[class*="language-"] {
-            margin: 0;
-            border-radius: 0;
-            font-family: 'SF Mono', Monaco, Consolas, 'Courier New', monospace;
-            font-size: 13px;
-            line-height: 1.5;
-            background: transparent !important;
-            width: 100%;
+        /* --- EFECTE DE DISTRUGERE / AVARIERE PE FUNCȚIE --- */
+        .crashed-target {
+            position: relative;
+            background: rgba(239, 68, 68, 0.28) !important;
+            border: 1px dashed #ef4444;
+            border-radius: 4px;
+            padding: 2px 5px;
+            animation: crashVibrate 0.25s ease infinite, crashGlow 3s ease forwards;
         }
 
-        textarea.raw-editor {
-            width: 100%;
-            height: 200px;
-            background-color: var(--input-bg);
-            color: var(--text-color);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 12px;
-            font-family: 'SF Mono', Monaco, Consolas, 'Courier New', monospace;
-            font-size: 13px;
-            box-sizing: border-box;
-            resize: vertical;
+        .target-plasma {
+            background: rgba(168, 85, 247, 0.3) !important;
+            border: 1px solid #a855f7;
+            border-radius: 4px;
+            animation: plasmaPulse 0.3s ease infinite, crashGlow 3s ease forwards;
         }
 
-        /* Styling Legenda */
+        .target-laser {
+            background: rgba(34, 197, 94, 0.35) !important;
+            border: 1px solid #22c55e;
+            box-shadow: 0 0 15px #22c55e;
+            animation: crashGlow 3s ease forwards;
+        }
+
+        @keyframes crashVibrate {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(-1px, 1px) rotate(-0.5deg); }
+            50% { transform: translate(1px, -1px) rotate(0.5deg); }
+            75% { transform: translate(-1px, -1px) rotate(0deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+
+        @keyframes plasmaPulse {
+            0%, 100% { filter: brightness(1); transform: scale(1); }
+            50% { filter: brightness(1.5); transform: scale(1.02); }
+        }
+
+        @keyframes crashGlow {
+            0% { box-shadow: 0 0 25px rgba(239, 68, 68, 0.8), inset 0 0 10px rgba(255, 255, 255, 0.6); }
+            70% { box-shadow: 0 0 15px rgba(249, 115, 22, 0.6), inset 0 0 5px rgba(255, 255, 255, 0.3); }
+            100% { box-shadow: 0 0 0px rgba(239, 68, 68, 0); }
+        }
+
+        /* --- OBIECTE VIZUALE ANIMATE (RACHETĂ, METEORIT, PLASMĂ, UFO) --- */
+        .flying-object {
+            position: fixed;
+            z-index: 10000;
+            pointer-events: none;
+            will-change: transform, left, top;
+        }
+
+        .rocket-ship svg {
+            width: 32px;
+            height: 32px;
+            filter: drop-shadow(0 0 8px rgba(249, 115, 22, 0.8));
+        }
+
+        .rocket-exhaust {
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 18px;
+            background: linear-gradient(to bottom, #f97316, #ef4444, transparent);
+            border-radius: 50%;
+            filter: blur(2px);
+        }
+
+        .meteor-rock {
+            width: 28px;
+            height: 28px;
+            background: radial-gradient(circle at 30% 30%, #f97316, #7c2d12);
+            border-radius: 50%;
+            box-shadow: 0 0 20px #f97316, -15px -15px 30px rgba(249, 115, 22, 0.5);
+        }
+
+        .plasma-orb {
+            width: 24px;
+            height: 24px;
+            background: radial-gradient(circle, #fff, #c084fc, #7e22ce);
+            border-radius: 50%;
+            box-shadow: 0 0 25px #a855f7, 0 0 45px #9333ea;
+            animation: orbFlicker 0.15s infinite alternate;
+        }
+        @keyframes orbFlicker {
+            0% { transform: scale(0.9); }
+            100% { transform: scale(1.15); }
+        }
+
+        .ufo-ship {
+            width: 48px;
+            height: 24px;
+            background: linear-gradient(to bottom, #38bdf8, #0369a1);
+            border-radius: 50% / 40%;
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.8);
+            position: relative;
+        }
+        .ufo-ship::after {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 14px;
+            width: 20px;
+            height: 12px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+        }
+        .ufo-laser {
+            position: fixed;
+            width: 4px;
+            background: #22c55e;
+            box-shadow: 0 0 15px #22c55e;
+            z-index: 9999;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .tesla-lightning {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 9999;
+            pointer-events: none;
+        }
+
         .legend-container {
             background-color: var(--panel-bg);
             border: 1px solid var(--border-color);
@@ -268,6 +411,76 @@
             border-bottom: 1px solid var(--border-color);
             padding-bottom: 8px;
         }
+
+        .github-wow-badge {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 18px;
+            background: rgba(37, 37, 38, 0.8);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 16px;
+            text-decoration: none;
+            color: var(--text-color);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5), 
+                        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: floatBadgeHeavy 3s ease-in-out infinite;
+        }
+
+        [data-theme="light"] .github-wow-badge {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(0, 0, 0, 0.12);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .github-wow-badge:hover {
+            transform: translateY(-8px) scale(1.05);
+            border-color: #a855f7;
+            box-shadow: 0 20px 45px rgba(168, 85, 247, 0.35),
+                        0 0 25px rgba(168, 85, 247, 0.3);
+            color: #a855f7;
+        }
+
+        .github-wow-icon {
+            width: 30px;
+            height: 30px;
+            fill: currentColor;
+            transition: transform 0.4s ease;
+        }
+
+        .github-wow-badge:hover .github-wow-icon {
+            transform: rotate(360deg) scale(1.15);
+        }
+
+        .github-wow-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .github-wow-title {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        .github-wow-subtitle {
+            font-size: 10px;
+            opacity: 0.6;
+            font-family: 'SF Mono', Monaco, Consolas, monospace;
+        }
+
+        @keyframes floatBadgeHeavy {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(-1deg); }
+        }
     </style>
 </head>
 <body>
@@ -281,6 +494,10 @@
                 <div class="color-picker-item">
                     <label for="cp-control">Control de Flux</label>
                     <input type="color" id="cp-control" data-var="--col-control-flow">
+                </div>
+                <div class="color-picker-item">
+                    <label for="cp-path">Căi PDF Mapper (Paths)</label>
+                    <input type="color" id="cp-path" data-var="--col-pdf-path">
                 </div>
                 <div class="color-picker-item">
                     <label for="cp-string">Funcții String / Text</label>
@@ -299,7 +516,7 @@
                     <input type="color" id="cp-validation" data-var="--col-validation-func">
                 </div>
                 <div class="color-picker-item">
-                    <label for="cp-series">Serii & Execuție Hărți</label>
+                    <label for="cp-series">Serii & Execuție</label>
                     <input type="color" id="cp-series" data-var="--col-series-func">
                 </div>
                 <div class="color-picker-item">
@@ -311,13 +528,16 @@
                     <input type="color" id="cp-literal" data-var="--col-string-literal">
                 </div>
                 <div class="color-picker-item">
-                    <label for="cp-comment">Comentarii (//)</label>
+                    <label for="cp-comment">Comentarii (//, /* */)</label>
                     <input type="color" id="cp-comment" data-var="--col-comment">
                 </div>
             </div>
 
             <button class="btn btn-secondary" id="btn-reset-colors" style="width: 100%; margin-top: 15px;">
                 Resetare Culori Implicite
+            </button>
+            <button class="btn btn-success" id="btn-trigger-attack" style="width: 100%; margin-top: 10px;">
+                🎯 Don't touch me!!!
             </button>
         </div>
 
@@ -333,24 +553,32 @@
                 </div>
             </div>
 
-            <!-- Vizualizare cu Highlighting -->
-            <div class="editor-container">
-                <pre><code class="language-pdfmapper" id="code-preview"></code></pre>
+            <!-- Notă umoristică / impresionantă -->
+            <div class="fun-banner">
+                <span>🧙‍♂️</span>
+                <div><strong>Notă de sistem:</strong> Această regulă este atât de complexă, încât dacă o privești prea mult timp, începe să te întrebe singură de ce ultima zi din lună are altă logică!</div>
             </div>
 
-            <!-- Editor brut de text -->
-            <textarea class="raw-editor" id="code-input" placeholder="Scrie sau lipește regulile PDF Mapper aici..."></textarea>
+            <!-- Single Live Overlay Editor cu Scroll Corectat -->
+            <div class="editor-wrapper" id="editor-wrapper">
+                <textarea id="editing-textarea" spellcheck="false" placeholder="Scrie sau lipește regulile PDF Mapper aici..."></textarea>
+                <pre><code class="language-pdfmapper" id="highlighting-content"></code></pre>
+            </div>
 
-            <!-- Legendă Culori Distincte -->
+            <!-- Legendă Culori -->
             <div class="legend-container">
-                <h2>Legendă Culori Sintaxă (Contrast Ridicat)</h2>
+                <h2>Legendă Culori Sintaxă</h2>
                 <div class="legend-grid">
                     <div class="legend-item">
                         <span>Control de Flux</span>
                         <span class="legend-sample" style="color: var(--col-control-flow);">IF, EITHER, CASE</span>
                     </div>
                     <div class="legend-item">
-                        <span>Funcții Text / String</span>
+                        <span>Căi</span>
+                        <span class="legend-sample" style="color: var(--col-pdf-path);">Elements.DocHeader.Period_End</span>
+                    </div>
+                    <div class="legend-item">
+                        <span>Funcția de Text / String</span>
                         <span class="legend-sample" style="color: var(--col-string-func);">MID(), FIND(), TRIM()</span>
                     </div>
                     <div class="legend-item">
@@ -370,7 +598,7 @@
                         <span class="legend-sample" style="color: var(--col-series-func);">LOOKUP(), CHOOSE()</span>
                     </div>
                     <div class="legend-item">
-                        <span>Operatori Logici / Math</span>
+                        <span>Operatori Logici</span>
                         <span class="legend-sample" style="color: var(--col-operator);">!= , &amp; , == , &gt;</span>
                     </div>
                     <div class="legend-item">
@@ -379,11 +607,7 @@
                     </div>
                     <div class="legend-item">
                         <span>Comentarii</span>
-                        <span class="legend-sample" style="color: var(--col-comment); font-style: italic;">// comentariu</span>
-                    </div>
-                    <div class="legend-item">
-                        <span><strong>Inexistente / Greșite</strong></span>
-                        <span class="legend-sample" style="color: var(--col-unknown-func); background-color: var(--bg-unknown-func); border-bottom: 2px dashed #ff0000;">LOWERAPLHANUM()</span>
+                        <span class="legend-sample" style="color: var(--col-comment); font-style: italic;">// sau /* ... */</span>
                     </div>
                 </div>
             </div>
@@ -392,18 +616,30 @@
     </div>
 </div>
 
+<!-- Floating GitHub Badge (Stânga Jos) -->
+<a href="https://github.com/morcat007" target="_blank" rel="noopener noreferrer" class="github-wow-badge" id="github-badge">
+    <svg class="github-wow-icon" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+    <div class="github-wow-text">
+        <span class="github-wow-title">GitHub Profile</span>
+        <span class="github-wow-subtitle">@developer</span>
+    </div>
+</a>
+
 <!-- Prism.js Core Library -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
 
 <script>
-    // Sintaxa PDF Mapper
     Prism.languages.pdfmapper = {
-        'comment': /\/\/.*/,
+        'comment': [
+            /\/\*[\s\S]*?\*\//,
+            /\/\/.*/
+        ],
         'string-literal': /"(?:\\.|[^"\\\r\n])*"/,
         'control-flow': /\b(?:IF|CASE|ELSE|EITHER|ALL|WHEN|VALID|NOT)\b/i,
+        'pdf-path': /\b[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)+\b/,
         'string-func': /\b(?:LEFT|LLEFT|MID|LMID|RIGHT|LRIGHT|LENGTH|SIZE|WORD|TRIM|TRIMLEFT|TRIMRIGHT|FILLLEFT|FILLRIGHT|SQUEEZE|FIND|COUNTSTRING|SUBSTITUTE|REPLACE|UPPERCASE|UCASE|LOWERCASE|LCASE|LEAVEALPHA|LEAVEALPHANUM|LeaveAlfaNum|LEAVENUM|LEAVEPRINT|BASE64TOTEXT|TEXTTOBASE64|CTEXT|SYMBOL|SYMBOLX|TEXT|SERIESTOTEXT)\b/i,
-        'datetime-func': /\b(?:CURRENTDATE|CURRENTDATETIME|CURRENTTIME|DATETONUMBER|NUMBERTODATE|DATETOTEXT|TEXTTODATE|TEXTTOTIME|TIMETOTEXT|TODATETIME|FROMDATETIME|CONCATDATETIME|ADDDAYS|FINDDATE)\b/i,
-        'math-func': /\b(?:ABS|INT|MAX|MIN|MOD|ROUND|SQRT|SUM|TRUNCATE|FROMNUMBER|NUMBERTOTEXT|TEXTTONUMBER|TONUMBER)\b/i,
+        'datetime-func': /\b(?:CURRENTDATE|CURRENTDATETIME|CURRENTTIME|DATETONUMBER|NUMBERTODATE|DATETOTEXT|TEXTTODATE|TEXTTOTIME|TIMETOTEXT|TODATETIME|FROMDATETIME|CONCATDATETIME|ADDDAYS|FINDDATE|LASTDAYOFMONTH)\b/i,
+        'math-func': /\b(?:ABS|INT|MAX|MIN|MOD|ROUND|SQRT|SUM|TRUNCATE|FROMNUMBER|NUMBERTODATE|TEXTTONUMBER|TONUMBER)\b/i,
         'validation-func': /\b(?:PRESENT|ABSENT|ISALPHA|ISLOWER|ISNUMBER|ISUPPER)\b/i,
         'series-func': /\b(?:CHOOSE|CLONE|COUNT|EXTRACT|INDEX|LOOKUP|MEMBER|SORTDOWN|SORTUP|UNIQUE|PACKAGE|CPACKAGE|RUN|NONE|FAIL|REVERSEBYTE)\b|<Freename>\(/i,
         'unknown-func': /\b[A-Za-z_][A-Za-z0-9_]*(?=\()/i,
@@ -411,20 +647,49 @@
         'operator-custom': /==|!=|<=|>=|<|>|&|\||\+|\-|\*|\/|\bIN\b/i
     };
 
-    const unformattedSample = `// Exemplu comentariu
+    const defaultRuleSample = `/* 
+    Exemplu de regulă PDF Mapper 
+    cu comentariu multi-line 
+*/
 EITHER(
-    IF(PRESENT(Elements.Date) & CURRENTDATE() > "2026-01-01",
-        LOOKUP(Elements.Series, 1),
+    IF(Elements.DocHeader.Service_Period_Group.Service_Period != NONE,
+        FROMDATETIME(
+            LASTDAYOFMONTH(
+                TEXTTODATE(
+                    RIGHT(LEAVENUM(Elements.DocHeader.Service_Period_Group.Service_Period), 4) +
+                    LEFT(LEAVENUM(Elements.DocHeader.Service_Period_Group.Service_Period), 2) +
+                    "01"
+                )
+            ),
+            "{CCYYMMDD}"
+        ),
         NONE
     ),
-    IF(Elements.Amount != NONE & FIND("ATU", UCASE(Elements.Amount)) > 0,
-        LOWERAPLHANUM(MID(Elements.Amount, 1, 12)),
-        "#{receiver.vatid}"
+    IF(Elements.DocHeader.Service_Period_Group.Period_End != NONE,
+        RIGHT(LEAVENUM(Elements.DocHeader.Service_Period_Group.Period_End), 4) +
+        MID(LEAVENUM(Elements.DocHeader.Service_Period_Group.Period_End), 3, 2) +
+        LEFT(LEAVENUM(Elements.DocHeader.Service_Period_Group.Period_End), 2),
+        NONE
     )
 )`;
 
-    const codeInput = document.getElementById('code-input');
-    const codePreview = document.getElementById('code-preview');
+    const textarea = document.getElementById('editing-textarea');
+    const highlighting = document.getElementById('highlighting-content');
+    const editorWrapper = document.getElementById('editor-wrapper');
+
+    function updateEditor() {
+        let text = textarea.value;
+        if (text[text.length - 1] === "\n") {
+            text += " ";
+        }
+        highlighting.textContent = text;
+        Prism.highlightElement(highlighting);
+    }
+
+    function syncScroll() {
+        editorWrapper.scrollTop = textarea.scrollTop;
+        editorWrapper.scrollLeft = textarea.scrollLeft;
+    }
 
     function syncPickersFromCSS() {
         const style = getComputedStyle(document.documentElement);
@@ -435,11 +700,6 @@ EITHER(
                 picker.value = currentHex;
             }
         });
-    }
-
-    function updatePreview() {
-        codePreview.textContent = codeInput.value;
-        Prism.highlightElement(codePreview);
     }
 
     function formatPDFMapperCode(code) {
@@ -504,12 +764,15 @@ EITHER(
         return result.replace(/\n\s*\n/g, '\n');
     }
 
-    // Event Listeners
-    codeInput.addEventListener('input', updatePreview);
+    textarea.addEventListener('input', updateEditor);
+    textarea.addEventListener('scroll', () => {
+        // Sincronizăm elementul de highlighting când se face scroll în textarea
+        highlighting.style.transform = `translateY(-${textarea.scrollTop}px)`;
+    });
 
     document.getElementById('btn-format-code').addEventListener('click', () => {
-        codeInput.value = formatPDFMapperCode(codeInput.value);
-        updatePreview();
+        textarea.value = formatPDFMapperCode(textarea.value);
+        updateEditor();
     });
 
     document.querySelectorAll('.color-picker-item input').forEach(picker => {
@@ -538,19 +801,269 @@ EITHER(
     });
 
     document.getElementById('btn-clear-code').addEventListener('click', () => {
-        codeInput.value = '';
-        updatePreview();
+        textarea.value = '';
+        updateEditor();
     });
 
     document.getElementById('btn-insert-sample').addEventListener('click', () => {
-        codeInput.value = unformattedSample;
-        updatePreview();
+        textarea.value = defaultRuleSample;
+        updateEditor();
     });
 
-    // Init
-    codeInput.value = unformattedSample;
+    // Inițializare valoare default
+    textarea.value = defaultRuleSample;
     syncPickersFromCSS();
-    updatePreview();
+    updateEditor();
+
+    // =========================================================================
+    // --- SISTEMUL MULTIPLU DE EFECTE ALEATORII CU CURBE IMPREVIZIBILE ---
+    // =========================================================================
+
+    function getRandomTarget() {
+        const codeBlock = document.getElementById('highlighting-content');
+        if (!codeBlock) return null;
+        const functions = codeBlock.querySelectorAll('.token.control-flow, .token.string-func, .token.validation-func, .token.series-func, .token.datetime-func');
+        if (functions.length === 0) return null;
+        return functions[Math.floor(Math.random() * functions.length)];
+    }
+
+    function executeCurvedRocket(startX, startY, destX, destY, targetElement) {
+        const rocket = document.createElement('div');
+        rocket.className = 'flying-object rocket-ship';
+        rocket.innerHTML = `
+            <div class="rocket-exhaust"></div>
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2C12 2 7 7 7 14C7 17.5 9 20 12 22C15 20 17 17.5 17 14C17 7 12 2 12 2Z" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/>
+                <path d="M12 6V16" stroke="#ef4444" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M7 14L4 17L7 18V14Z" fill="#9ca3af"/>
+                <path d="M17 14L20 17L17 18V14Z" fill="#9ca3af"/>
+            </svg>
+        `;
+        document.body.appendChild(rocket);
+
+        const cpX = (startX + destX) / 2 + (Math.random() * 400 - 200);
+        const cpY = Math.min(startY, destY) - 150 - Math.random() * 150;
+
+        let startTime = null;
+        const duration = 2200;
+
+        function animate(timestamp) {
+            if (!startTime) startTime = timestamp;
+            let progress = (timestamp - startTime) / duration;
+            if (progress > 1) progress = 1;
+
+            const invT = 1 - progress;
+            const currentX = invT * invT * startX + 2 * invT * progress * cpX + progress * progress * destX;
+            const currentY = invT * invT * startY + 2 * invT * progress * cpY + progress * progress * destY;
+
+            const nextInvT = 1 - Math.min(progress + 0.01, 1);
+            const nextX = nextInvT * nextInvT * startX + 2 * nextInvT * (progress + 0.01) * cpX + Math.pow(progress + 0.01, 2) * destX;
+            const nextY = nextInvT * nextInvT * startY + 2 * nextInvT * (progress + 0.01) * cpY + Math.pow(progress + 0.01, 2) * destY;
+            const angle = Math.atan2(nextY - currentY, nextX - currentX) * (180 / Math.PI) + 90;
+
+            rocket.style.left = currentX + 'px';
+            rocket.style.top = currentY + 'px';
+            rocket.style.transform = `translate(-50%, -50%) rotate(${angle}deg)`;
+
+            if (progress < 1) {
+                requestAnimationFrame(animate);
+            } else {
+                rocket.remove();
+                if (targetElement) {
+                    targetElement.classList.add('crashed-target');
+                    setTimeout(() => targetElement.classList.remove('crashed-target'), 3500);
+                }
+            }
+        }
+        requestAnimationFrame(animate);
+    }
+
+    function executeMeteor(destX, destY, targetElement) {
+        const meteor = document.createElement('div');
+        meteor.className = 'flying-object meteor-rock';
+        let startX = window.innerWidth + 50;
+        let startY = -50;
+        meteor.style.left = startX + 'px';
+        meteor.style.top = startY + 'px';
+        document.body.appendChild(meteor);
+
+        let startTime = null;
+        const duration = 1200;
+
+        function animateMeteor(timestamp) {
+            if (!startTime) startTime = timestamp;
+            let p = (timestamp - startTime) / duration;
+            if (p > 1) p = 1;
+
+            let cx = startX + (destX - startX) * p;
+            let cy = startY + (destY - startY) * p;
+            meteor.style.left = cx + 'px';
+            meteor.style.top = cy + 'px';
+
+            if (p < 1) {
+                requestAnimationFrame(animateMeteor);
+            } else {
+                meteor.remove();
+                if (targetElement) {
+                    targetElement.classList.add('crashed-target');
+                    setTimeout(() => targetElement.classList.remove('crashed-target'), 3500);
+                }
+            }
+        }
+        requestAnimationFrame(animateMeteor);
+    }
+
+    function executePlasma(startX, startY, destX, destY, targetElement) {
+        const orb = document.createElement('div');
+        orb.className = 'flying-object plasma-orb';
+        orb.style.left = startX + 'px';
+        orb.style.top = startY + 'px';
+        document.body.appendChild(orb);
+
+        let startTime = null;
+        const duration = 1800;
+
+        function animatePlasma(timestamp) {
+            if (!startTime) startTime = timestamp;
+            let p = (timestamp - startTime) / duration;
+            if (p > 1) p = 1;
+
+            let cx = startX + (destX - startX) * p;
+            let cy = startY + (destY - startY) * p + Math.sin(p * Math.PI * 4) * 50;
+
+            orb.style.left = cx + 'px';
+            orb.style.top = cy + 'px';
+
+            if (p < 1) {
+                requestAnimationFrame(animatePlasma);
+            } else {
+                orb.remove();
+                if (targetElement) {
+                    targetElement.classList.add('target-plasma');
+                    setTimeout(() => targetElement.classList.remove('target-plasma'), 3500);
+                }
+            }
+        }
+        requestAnimationFrame(animatePlasma);
+    }
+
+    function executeUFO(destX, destY, targetElement) {
+        const ufo = document.createElement('div');
+        ufo.className = 'flying-object ufo-ship';
+        let ufoX = destX + (Math.random() * 200 - 100);
+        let ufoY = destY - 180;
+        ufo.style.left = ufoX + 'px';
+        ufo.style.top = ufoY + 'px';
+        document.body.appendChild(ufo);
+
+        const laser = document.createElement('div');
+        laser.className = 'ufo-laser';
+        laser.style.left = (destX - 2) + 'px';
+        laser.style.top = (ufoY + 20) + 'px';
+        laser.style.height = '160px';
+        document.body.appendChild(laser);
+
+        setTimeout(() => {
+            laser.style.opacity = '1';
+            if (targetElement) {
+                targetElement.classList.add('target-laser');
+            }
+        }, 600);
+
+        setTimeout(() => {
+            laser.style.opacity = '0';
+            ufo.style.transition = 'all 1s ease-in';
+            ufo.style.transform = 'translateY(-300px) scale(0.2)';
+            setTimeout(() => {
+                ufo.remove();
+                laser.remove();
+                if (targetElement) {
+                    setTimeout(() => targetElement.classList.remove('target-laser'), 2500);
+                }
+            }, 1000);
+        }, 2200);
+    }
+
+    function executeTesla(destX, destY, targetElement) {
+        const canvas = document.createElement('canvas');
+        canvas.className = 'tesla-lightning';
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        document.body.appendChild(canvas);
+        const ctx = canvas.getContext('2d');
+
+        let startX = window.innerWidth / 2 + (Math.random() * 300 - 150);
+        let startY = 0;
+
+        function drawLightning(x1, y1, x2, y2, displace) {
+            if (displace < 4) {
+                ctx.beginPath();
+                ctx.moveTo(x1, y1);
+                ctx.lineTo(x2, y2);
+                ctx.strokeStyle = '#38bdf8';
+                ctx.lineWidth = 2.5;
+                ctx.shadowBlur = 15;
+                ctx.shadowColor = '#38bdf8';
+                ctx.stroke();
+            } else {
+                let midX = (x1 + x2) / 2 + (Math.random() - 0.5) * displace;
+                let midY = (y1 + y2) / 2 + (Math.random() - 0.5) * displace;
+                drawLightning(x1, y1, midX, midY, displace / 2);
+                drawLightning(midX, midY, x2, y2, displace / 2);
+            }
+        }
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        drawLightning(startX, startY, destX, destY, 150);
+
+        if (targetElement) {
+            targetElement.classList.add('crashed-target');
+        }
+
+        setTimeout(() => {
+            canvas.remove();
+            if (targetElement) {
+                setTimeout(() => targetElement.classList.remove('crashed-target'), 3000);
+            }
+        }, 400);
+    }
+
+    function triggerRandomAttack() {
+        const badge = document.getElementById('github-badge');
+        const targetElement = getRandomTarget();
+        if (!badge) return;
+
+        const badgeRect = badge.getBoundingClientRect();
+        const startX = badgeRect.left + badgeRect.width / 2;
+        const startY = badgeRect.top + badgeRect.height / 2;
+
+        let targetRect;
+        if (targetElement) {
+            targetRect = targetElement.getBoundingClientRect();
+        } else {
+            const editorRect = document.getElementById('highlighting-content').getBoundingClientRect();
+            targetRect = { left: editorRect.left + 150, top: editorRect.top + 100 };
+        }
+
+        const destX = targetRect.left + targetRect.width / 2;
+        const destY = targetRect.top + targetRect.height / 2;
+
+        const effects = [
+            () => executeCurvedRocket(startX, startY, destX, destY, targetElement),
+            () => executeMeteor(destX, destY, targetElement),
+            () => executePlasma(startX, startY, destX, destY, targetElement),
+            () => executeUFO(destX, destY, targetElement),
+            () => executeTesla(destX, destY, targetElement)
+        ];
+
+        const randomEffect = effects[Math.floor(Math.random() * effects.length)];
+        randomEffect();
+    }
+
+    document.getElementById('btn-trigger-attack').addEventListener('click', triggerRandomAttack);
+
+    setTimeout(triggerRandomAttack, 3000);
+    setInterval(triggerRandomAttack, 25000);
 </script>
 
 </body>
